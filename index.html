@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samurai Wisdom</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background: #0a0a0a;
+            color: #f0f0f0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        .background-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.4;
+            z-index: -1;
+            transition: background-image 1.5s ease-in-out;
+        }
+        
+        .container {
+            max-width: 900px;
+            width: 100%;
+            text-align: center;
+            z-index: 1;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            flex: 1;
+            padding-bottom: 20px;
+        }
+        
+        .quote-box {
+            background: rgba(20, 20, 20, 0.7);
+            border-radius: 16px;
+            padding: 60px 40px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(100, 100, 100, 0.2);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(5px);
+            width: 100%;
+            max-width: 800px;
+        }
+        
+        .quote-box::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #8B0000, #B22222, #8B0000);
+        }
+        
+        .quote-text {
+            font-size: 2.2rem;
+            line-height: 1.4;
+            margin-bottom: 30px;
+            font-weight: 300;
+            color: #f8f8f8;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .quote-author {
+            font-size: 1.3rem;
+            color: #B22222;
+            font-style: italic;
+            font-weight: 400;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        .video-container {
+            width: 100%;
+            max-width: 800px;
+            background: rgba(20, 20, 20, 0.7);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(100, 100, 100, 0.2);
+            backdrop-filter: blur(5px);
+            position: relative;
+        }
+        
+        .video-container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #8B0000, #B22222, #8B0000);
+        }
+        
+        .motivational-video {
+            width: 100%;
+            border-radius: 8px;
+            max-height: 450px;
+        }
+        
+        .branding-bottom {
+            padding: 20px;
+            text-align: center;
+            margin-top: auto;
+        }
+        
+        .brand-logo-bottom {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: #f0f0f0;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+            position: relative;
+            display: inline-block;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .brand-logo-bottom::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 10%;
+            width: 80%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #B22222, transparent);
+        }
+        
+        .branding-top {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            text-align: right;
+            z-index: 2;
+        }
+        
+        .brand-logo-top {
+            font-size: 2rem;
+            color: #B22222;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.7);
+            margin-bottom: 5px;
+        }
+        
+        .fade-in {
+            animation: fadeIn 1.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .instructions {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #888;
+            text-align: center;
+        }
+        
+        .audio-controls {
+            position: fixed;
+            bottom: 80px;
+            left: 20px;
+            z-index: 10;
+        }
+        
+        .audio-btn {
+            background: rgba(178, 34, 34, 0.7);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        .audio-btn:hover {
+            background: rgba(178, 34, 34, 0.9);
+            transform: scale(1.1);
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+                justify-content: flex-start;
+            }
+            
+            .container {
+                padding-bottom: 10px;
+                justify-content: flex-start;
+            }
+            
+            .quote-text {
+                font-size: 1.6rem;
+            }
+            
+            .quote-box {
+                padding: 40px 20px;
+                margin-bottom: 15px;
+            }
+            
+            .brand-logo-bottom {
+                font-size: 1.4rem;
+            }
+            
+            .brand-logo-top {
+                font-size: 1.6rem;
+            }
+            
+            .branding-top {
+                top: 15px;
+                right: 15px;
+            }
+            
+            .audio-controls {
+                bottom: 70px;
+                left: 15px;
+            }
+            
+            .instructions {
+                margin-top: 15px;
+            }
+        }
+        
+        @media (max-height: 700px) {
+            .branding-bottom {
+                padding: 10px;
+            }
+            
+            .container {
+                padding-bottom: 5px;
+            }
+        }
+        
+        /* Samurai decorative elements */
+        .samurai-decoration {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            opacity: 0.1;
+            z-index: -1;
+        }
+        
+        .decoration-1 {
+            top: 10%;
+            left: 5%;
+            transform: rotate(45deg);
+        }
+        
+        .decoration-2 {
+            bottom: 15%;
+            right: 5%;
+            transform: rotate(-45deg);
+        }
+        
+        .decoration-3 {
+            top: 10%;
+            right: 5%;
+            transform: rotate(135deg);
+        }
+        
+        .decoration-4 {
+            bottom: 15%;
+            left: 5%;
+            transform: rotate(-135deg);
+        }
+        
+        /* Fullscreen video styling */
+        .video-fullscreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 100;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .video-fullscreen video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .close-fullscreen {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(178, 34, 34, 0.7);
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            color: white;
+            cursor: pointer;
+            z-index: 101;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="background-image" id="backgroundImage"></div>
+    
+    <!-- Samurai decorative elements -->
+    <div class="samurai-decoration decoration-1">
+        <i class="fas fa-hat-cowboy-side" style="font-size: 80px; color: #B22222;"></i>
+    </div>
+    <div class="samurai-decoration decoration-2">
+        <i class="fas fa-hat-cowboy-side" style="font-size: 80px; color: #B22222;"></i>
+    </div>
+    <div class="samurai-decoration decoration-3">
+        <i class="fas fa-hat-cowboy-side" style="font-size: 80px; color: #B22222;"></i>
+    </div>
+    <div class="samurai-decoration decoration-4">
+        <i class="fas fa-hat-cowboy-side" style="font-size: 80px; color: #B22222;"></i>
+    </div>
+    
+    <div class="branding-top">
+        <!-- Replace with your logo image -->
+        <!-- <img src="PATH_TO_YOUR_LOGO" alt="Logo" style="height: 50px;"> -->
+        <div class="brand-logo-top">
+            <i class="fas fa-spaghetti-monster-flying"></i>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="quote-box fade-in" id="quoteBox">
+            <div class="quote-text" id="quoteText">"The only way to do great work is to love what you do."</div>
+            <div class="quote-author" id="quoteAuthor">— Steve Jobs</div>
+        </div>
+        
+        <div class="video-container fade-in" id="videoContainer" style="display: none;">
+            <video class="motivational-video" id="motivationalVideo" controls autoplay muted>
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        
+        <div class="instructions">
+            Click anywhere or press Space for new inspiration
+        </div>
+    </div>
+    
+    <div class="branding-bottom">
+        <!-- Replace with your logo image -->
+        <!-- <img src="PATH_TO_YOUR_LOGO" alt="Logo" style="height: 40px;"> -->
+        <div class="brand-logo-bottom">SAMURAI WISDOM</div>
+    </div>
+    
+    <div class="audio-controls">
+        <button class="audio-btn" id="audioToggle">
+            <i class="fas fa-volume-up"></i>
+        </button>
+    </div>
+
+    <!-- Fullscreen video container -->
+    <div class="video-fullscreen" id="fullscreenVideo" style="display: none;">
+        <button class="close-fullscreen" id="closeFullscreen">
+            <i class="fas fa-times"></i>
+        </button>
+        <video id="fullscreenVideoPlayer" controls autoplay muted>
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
+    <audio id="backgroundAudio" loop>
+        <source src="https://commondatastorage.googleapis.com/codeskulptor-demos/DDR_assets/Kangaroo_MusiQue_-_The_Neverwritten_Role_Playing_Game.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        const quotes = [
+            { text: "The only way to do great work is to love what you do.", author: "Steve Jobs" },
+            { text: "Success is not final, failure is not fatal: it is the courage to continue that counts.", author: "Winston Churchill" },
+            { text: "The successful warrior is the average man, with laser-like focus.", author: "Bruce Lee" },
+            { text: "Do not pray for an easy life, pray for the strength to endure a difficult one.", author: "Bruce Lee" },
+            { text: "In the midst of chaos, there is also opportunity.", author: "Sun Tzu" },
+            { text: "The bamboo that bends is stronger than the oak that resists.", author: "Japanese Proverb" }
+        ];
+
+        const videos = [
+            "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+            "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+            "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"
+        ];
+
+        const backgroundImages = [
+            "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?q=80&w=2000&auto=format",
+            "https://images.unsplash.com/photo-1503264116251-35a269479413?q=80&w=2000&auto=format",
+            "https://images.unsplash.com/photo-1483721310020-03333e577078?q=80&w=2000&auto=format",
+            "https://images.unsplash.com/photo-1502082553048-f009c37129b9?q=80&w=2000&auto=format",
+            "https://images.unsplash.com/photo-1499084732479-de2c02d45fc4?q=80&w=2000&auto=format"
+        ];
+
+        let audioEnabled = true;
+        let userInteracted = false;
+
+        function getRandomElement(array) {
+            return array[Math.floor(Math.random() * array.length)];
+        }
+
+        function displayRandomQuote() {
+            const q = getRandomElement(quotes);
+            document.getElementById('quoteText').textContent = `"${q.text}"`;
+            document.getElementById('quoteAuthor').textContent = `— ${q.author}`;
+        }
+
+        function displayRandomVideo() {
+            const v = getRandomElement(videos);
+            const videoElement = document.getElementById('motivationalVideo');
+            videoElement.src = v;
+            
+            // Set up fullscreen video as well
+            const fullscreenVideo = document.getElementById('fullscreenVideoPlayer');
+            fullscreenVideo.src = v;
+        }
+
+        function changeBackground() {
+            const img = getRandomElement(backgroundImages);
+            document.getElementById('backgroundImage').style.backgroundImage = `url('${img}')`;
+        }
+
+        function playAudioSafely() {
+            const audio = document.getElementById('backgroundAudio');
+            if (!audioEnabled) return;
+
+            if (userInteracted) {
+                audio.play().catch(() => {});
+            }
+        }
+
+        function enterFullscreenVideo() {
+            document.getElementById('fullscreenVideo').style.display = 'flex';
+            document.getElementById('fullscreenVideoPlayer').play();
+        }
+
+        function exitFullscreenVideo() {
+            document.getElementById('fullscreenVideo').style.display = 'none';
+            document.getElementById('fullscreenVideoPlayer').pause();
+        }
+
+        function toggleContent() {
+            userInteracted = true;
+
+            const quoteBox = document.getElementById('quoteBox');
+            const videoContainer = document.getElementById('videoContainer');
+            const audio = document.getElementById('backgroundAudio');
+
+            quoteBox.style.display = 'none';
+            videoContainer.style.display = 'none';
+
+            if (Math.random() < 0.7) {
+                // QUOTE MODE
+                quoteBox.style.display = 'block';
+                displayRandomQuote();
+                playAudioSafely();
+            } else {
+                // VIDEO MODE
+                videoContainer.style.display = 'block';
+                displayRandomVideo();
+                audio.pause();
+                
+                // Auto enter fullscreen for video after a short delay
+                setTimeout(enterFullscreenVideo, 500);
+            }
+
+            changeBackground();
+        }
+
+        function toggleAudio() {
+            const audio = document.getElementById('backgroundAudio');
+            const icon = document.getElementById('audioToggle').querySelector("i");
+
+            if (audioEnabled) {
+                audio.pause();
+                icon.className = "fas fa-volume-mute";
+                audioEnabled = false;
+            } else {
+                audioEnabled = true;
+                icon.className = "fas fa-volume-up";
+                playAudioSafely();
+            }
+        }
+
+        // INITIAL LOAD
+        changeBackground();
+        toggleContent();
+
+        // Try to autoplay audio on page load
+        setTimeout(() => {
+            userInteracted = true;
+            playAudioSafely();
+        }, 1000);
+
+        // EVENT LISTENERS
+        document.addEventListener('click', (e) => {
+            userInteracted = true;
+            if (!e.target.closest('.audio-controls') && 
+                !e.target.closest('.close-fullscreen') && 
+                !e.target.closest('#fullscreenVideo')) {
+                toggleContent();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.code === "Space") {
+                e.preventDefault();
+                userInteracted = true;
+                toggleContent();
+            }
+        });
+
+        document.getElementById('audioToggle').addEventListener('click', toggleAudio);
+        document.getElementById('closeFullscreen').addEventListener('click', exitFullscreenVideo);
+
+        // Exit fullscreen when video ends
+        document.getElementById('fullscreenVideoPlayer').addEventListener('ended', exitFullscreenVideo);
+    </script>
+</body>
+</html>
